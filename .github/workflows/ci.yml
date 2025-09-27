@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Test (placeholder)
-        run: echo "run unit tests here"
+        run: echo "run unit tests here "
 
   build:
     name: build
