@@ -1,5 +1,0 @@
-ci:
-  - '.github/workflows/**'
-  - '.devcontainer/**'
-  - 'Dockerfile'
-  - 'docker/**'
