@@ -1,5 +1,7 @@
 ci:
-  - '.github/workflows/**'
-  - '.devcontainer/**'
-  - 'Dockerfile'
-  - 'docker/**'
+  - changed-files:
+      - any-glob-to-any-file:
+          - '.github/workflows/**'
+          - '.devcontainer/**'
+          - 'Dockerfile'
+          - 'docker/**'
