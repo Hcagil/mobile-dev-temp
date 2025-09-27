@@ -1,4 +1,4 @@
 # esd-crm
 ESD CRM uygulaması </br>
-Start Date: September 2025
+Başlangıç Tarihi: Eylül 2025
 
