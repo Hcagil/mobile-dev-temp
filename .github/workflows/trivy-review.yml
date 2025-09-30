@@ -1,0 +1,23 @@
+name: Trivy Dependency Review
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  trivy-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aquasecurity/trivy-action@0.20.0
+        with:
+          scan-type: 'fs'
+          ignore-unfixed: true
+          severity: 'HIGH,CRITICAL'
+          exit-code: '1'     # zafiyet varsa PR'ı kır
+          format: 'table'
+          output: 'trivy.txt'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trivy-report
+          path: trivy.txt
