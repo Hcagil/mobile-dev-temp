@@ -1,4 +1,4 @@
-name: Release (gunayyil.<commit_count>)
+name: Release (ddmmyy.commitnumber)
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write   # release/tag oluşturmak için gerekli
+  contents: write
 
 jobs:
   release:
@@ -15,17 +15,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # commit sayısını doğru hesaplamak için
+          fetch-depth: 0
 
-      - name: Compute version from commit count
+      - name: Compute version (ddmmyy.commitnumber)
         id: ver
         run: |
+          # Tarihi UTC'den alıyoruz; yerel (TR) istersen altta not var
+          DATE=$(date -u +'%d%m%y')
           COUNT=$(git rev-list --count HEAD)
-          echo "VERSION=gunayyil.${COUNT}" >> $GITHUB_ENV
-          echo "version=gunayyil.${COUNT}" >> $GITHUB_OUTPUT
-          echo "Computed version: gunayyil.${COUNT}"
+          VERSION="${DATE}.${COUNT}"
+          echo "VERSION=${VERSION}" >> $GITHUB_ENV
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+          echo "Computed version: ${VERSION}"
 
-      # Tag + Release (tag yoksa oluşturur)
       - name: Create GitHub Release
         uses: ncipollo/release-action@v1
         with:
