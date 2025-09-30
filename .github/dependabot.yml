@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"   # haftalık kontrol
+      day: "monday"        # pazartesi
+      time: "07:00"        # 07:00 UTC (Istanbul +03:00 → 10:00 civarı)
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+      - ci
