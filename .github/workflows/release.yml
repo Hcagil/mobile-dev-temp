@@ -1,0 +1,38 @@
+name: Release (gunayyil.<commit_count>)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # release/tag oluşturmak için gerekli
+
+jobs:
+  release:
+    name: create-tag-and-release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # commit sayısını doğru hesaplamak için
+
+      - name: Compute version from commit count
+        id: ver
+        run: |
+          COUNT=$(git rev-list --count HEAD)
+          echo "VERSION=gunayyil.${COUNT}" >> $GITHUB_ENV
+          echo "version=gunayyil.${COUNT}" >> $GITHUB_OUTPUT
+          echo "Computed version: gunayyil.${COUNT}"
+
+      # Tag + Release (tag yoksa oluşturur)
+      - name: Create GitHub Release
+        uses: ncipollo/release-action@v1
+        with:
+          tag: ${{ env.VERSION }}
+          name: ${{ env.VERSION }}
+          body: |
+            Automated release for ${{ env.VERSION }}.
+            - Source commit: ${{ github.sha }}
+          allowUpdates: false
+          generateReleaseNotes: true
