@@ -1,34 +1,30 @@
-# Gradle files
-.gradle/
+# --- Node / Expo ---
+node_modules/
+.expo/
+.expo-shared/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+
+# --- Web/JS build çıktıları ---
+dist/
 build/
+.coverage/
+coverage/
 
-# Local configuration file (sdk path, etc)
-local.properties
+# --- React Native platform klasörleri (repoya dahil etmeyeceksen) ---
+# (EAS/Expo bare değilse genelde gerekmez; bare projede takip etmek isteyebilirsin)
+android/
+ios/
 
-# Log/OS Files
-*.log
-
-# Android Studio generated files and folders
-captures/
-.externalNativeBuild/
-.cxx/
-*.aab
-*.apk
-output-metadata.json
-
-# IntelliJ
-*.iml
+# --- Editor / OS ---
+.vscode/
 .idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
+.DS_Store
+Thumbs.db
 
-# Keystore files
-*.jks
-*.keystore
-
-# Google Services (e.g. APIs or Firebase)
-google-services.json
-
-# Android Profiling
-*.hprof
+# --- Env / Secrets (asla commit’leme) ---
+.env
+.env.*
+!.env.example

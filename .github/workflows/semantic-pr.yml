@@ -28,5 +28,5 @@ jobs:
             perf
             test
           requireScope: false
-          subjectPattern: '.+'
-          subjectPatternError: 'PR başlığında açıklama eksik.'
+          subjectPattern: ".+"
+          subjectPatternError: "PR başlığında açıklama eksik."
