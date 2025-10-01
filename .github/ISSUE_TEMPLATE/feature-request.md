@@ -3,8 +3,7 @@ name: Feature Request
 about: Yeni özellik iste
 title: "[FEAT]"
 labels: enhancement
-assignees: ''
-
+assignees: ""
 ---
 
 **Amaç / Problem**
@@ -14,6 +13,7 @@ assignees: ''
 …
 
 **Kabul kriterleri**
+
 - [ ]
 
 **Ek notlar**

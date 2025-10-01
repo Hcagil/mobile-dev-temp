@@ -1,7 +1,9 @@
 ## Özet
+
 Bu PR ne yapıyor?
 
 ## Değişiklik tipi
+
 - [ ] feat
 - [ ] fix
 - [ ] chore
@@ -9,10 +11,13 @@ Bu PR ne yapıyor?
 - [ ] ci
 
 ## Test planı
+
 Komutlar / ekran görüntüleri
 
 ## İlgili issue
+
 Closes #<id>
 
 ## Notlar
+
 - [ ] Dokümantasyon güncellendi mi?
