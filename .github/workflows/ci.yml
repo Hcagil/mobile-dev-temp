@@ -57,7 +57,7 @@ jobs:
           echo "build app/library here"
           mkdir -p artifacts && echo ok > artifacts/build.txt
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: build-artifacts
           path: artifacts/**
